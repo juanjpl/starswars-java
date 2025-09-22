@@ -6,32 +6,28 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
-import ar.com.starwars.repository.CharacterRepository;
-import ar.com.starwars.repository.ICharacterRepository;
+import ar.com.starwars.dto.request.ReqNameDTO;
+import ar.com.starwars.service.CharactersService;
+import ar.com.starwars.service.ICharacterService;
+
 
 @RestController
 public class CharactersController {
+		
+	ICharacterService characterService;
 	
-	
-	
-	ICharacterRepository characterRepository;
-	
-	public CharactersController(CharacterRepository characterRepository) {
-		this.characterRepository = characterRepository;
+	public CharactersController(CharactersService characterService) {
+		this.characterService = characterService;
 	}
 	
 	 @GetMapping("/searchCharacterByName/{name}")
 		public ResponseEntity<?> getCharacterByName(@PathVariable String name){
+		 
+			ReqNameDTO reqNameDTO = new ReqNameDTO(name);
 			
-			return new ResponseEntity<>(characterRepository.findAll(), HttpStatus.OK) ;
+			return new ResponseEntity<>(characterService.findCharacterByName(reqNameDTO),HttpStatus.OK);
 
 		}
 
 
-	
-	@GetMapping("/welcome")
-	public String getGreeting(){
-		
-		return "Your Welcome to Star Wars" ;
-	}
 }
